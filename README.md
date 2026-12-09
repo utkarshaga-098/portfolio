@@ -13,7 +13,7 @@ js/projects.js    <- YOUR PROJECTS (titles, text, links, tech)
 js/sequence.js    <- scroll-video engine (frame count / format settings at the top)
 js/gallery.js     <- 3D project gallery
 js/main.js        <- popup, navigation, contact form
-frames/           <- frame_0001.jpg ... frame_0200.jpg  (currently PLACEHOLDERS)
+frames/           <- ezgif-frame-001.jpg ... ezgif-frame-121.jpg  (currently PLACEHOLDERS)
 images/projects/  <- optional screenshots: eduverse.jpg, papertech.jpg, ...
 assets/           <- Utkarsh_Agarwal_CV.pdf (linked as "View resume")
 ```
@@ -28,7 +28,7 @@ inside the folder that holds your images, in their correct order:
 $i = 1
 (Get-ChildItem *.jpg) |
   Sort-Object { [regex]::Replace($_.Name, '\d+', { $args[0].Value.PadLeft(10,'0') }) } |
-  ForEach-Object { Rename-Item $_.FullName ("frame_{0:D4}.jpg" -f $i); $i++ }
+  ForEach-Object { Rename-Item $_.FullName ("ezgif-frame-{0:D4}.jpg" -f $i); $i++ }
 ```
 
 Different count or format? Edit the top of `js/sequence.js`

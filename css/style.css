@@ -51,8 +51,11 @@ section { position: relative; z-index: 10; min-height: 100vh; display: flex; fle
 .af-title {
   font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: -0.03em;
   font-size: clamp(2.6rem, 8vw, 6.4rem); line-height: 0.96; margin-bottom: 1.5rem;
-  background: linear-gradient(180deg, #FFFFFF 20%, #9C96BE 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  background: none;
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  text-shadow: 0 2px 18px rgba(0,0,0,.65);
+  -webkit-background-clip: text; background-clip: text; color: #F1EEFF; text-shadow: 0 2px 18px rgba(0,0,0,.65);
 }
 
 .af-subtitle { max-width: 620px; font-size: clamp(0.95rem, 2vw, 1.1rem); line-height: 1.75; color: var(--af-muted); margin-bottom: 2.5rem; }
@@ -64,7 +67,7 @@ section { position: relative; z-index: 10; min-height: 100vh; display: flex; fle
   text-decoration: none;
 }
 .af-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(139,124,255,0.35); }
-.af-cta.ghost { background: transparent; color: var(--af-text); border: 1px solid rgba(255,255,255,0.18); box-shadow: none; }
+.af-cta.ghost { background: rgba(5,4,10,.55); color: #fff; border: 1px solid rgba(255,255,255,.6); box-shadow: none; }
 .af-cta.ghost:hover { background: rgba(255,255,255,0.06); }
 .af-cta:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
 

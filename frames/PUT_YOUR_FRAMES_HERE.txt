@@ -1,0 +1,27 @@
+Put your exported background-sequence frames in this folder.
+
+The homepage (index.html) expects files named exactly like this:
+
+  ezgif-frame-001.jpg
+  ezgif-frame-002.jpg
+  ezgif-frame-003.jpg
+  ...
+  ezgif-frame-121.jpg
+
+That is: the prefix "ezgif-frame-", a zero-padded 3-digit number starting at
+001, and the ".jpg" extension — 121 files in total, matching what you had in
+your original frames folder.
+
+If you want a different prefix, digit-padding, count, or extension, edit the
+CONFIG object near the bottom of index.html's <script> block:
+
+  const CONFIG = {
+    basePath: 'frames/',
+    prefix: 'ezgif-frame-',
+    digits: 3,
+    frameCount: 121,
+    ext: '.jpg'
+  };
+
+If this folder is empty, the page still works fine — the scroll background
+simply stays hidden (it fades in only once frame 1 loads successfully).

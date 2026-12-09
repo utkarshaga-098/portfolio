@@ -4,10 +4,10 @@
    - Change FRAME_COUNT / EXT below if you use a different number or format.
    ========================================================================== */
 (function () {
-  const FRAME_COUNT = 200;
+  const FRAME_COUNT = 121;
   const EXT = "jpg";                 // "jpg" | "webp" | "png"
-  const PAD = 4;                     // frame_0001 -> 4 digits
-  const frameUrl = (i) => `frames/frame_${String(i + 1).padStart(PAD, "0")}.${EXT}`;
+  const PAD = 3;                     // frame_0001 -> 4 digits
+  const frameUrl = (i) => `frames/ezgif-frame-${String(i + 1).padStart(PAD, "0")}.${EXT}`;
   const SMOOTHING = 0.085;           // lower = silkier but laggier (0.05 – 0.15)
   const CONCURRENCY = 8;
 
