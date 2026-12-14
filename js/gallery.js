@@ -1,5 +1,7 @@
 /* 3D project gallery: one floating card per project on a rotating sphere.
-   Drag to rotate, tap a card to open the project popup (see main.js). */
+   Drag to rotate, tap a card to open the project popup (see main.js).
+   Filter chips call window.setGalleryFilter("MERN" | "3D" | "WordPress" | "Team" | "all"):
+   non-matching cards shrink away and the rest re-arrange on the sphere. */
 (function () {
   const wrap = document.getElementById("galleryCanvasWrap");
   const canvas = document.getElementById("gallery-canvas");
@@ -75,11 +77,12 @@
   }
   const sharedGlow = glowTexture();
 
+  // ---------- build one card per project ----------
   const sprites = [], glows = [], cards = [];
-  const N = projects.length;
   const golden = (1 + Math.sqrt(5)) / 2;
-  const RADIUS = N <= 3 ? 2.6 : 3.6;
   const BASE_W = 2.1, BASE_H = 2.8;
+  let RADIUS = 3.6;
+  let filter = "all";
 
   function repaint(i) {
     const c = cards[i];
@@ -92,23 +95,16 @@
     const tex = new THREE.CanvasTexture(cv);
     if (THREE.sRGBEncoding) tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
-    cards.push({ cv, tex, img: null });
+    cards.push({ cv, tex, img: null, on: true, vis: 1, target: new THREE.Vector3() });
     repaint(i);
 
-    const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
-    const sprite = new THREE.Sprite(mat);
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
     sprite.scale.set(BASE_W, BASE_H, 1);
     sprite.userData = { index: i, hover: 0 };
 
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: sharedGlow, transparent: true, depthWrite: false }));
     glow.scale.set(BASE_W * 2, BASE_W * 2, 1);
 
-    // spread evenly on a sphere (offset so no card sits exactly on a pole)
-    const y = 1 - (2 * i + 1) / N;
-    const rY = Math.sqrt(Math.max(0, 1 - y * y));
-    const theta = (2 * Math.PI * i) / golden;
-    const pos = new THREE.Vector3(Math.cos(theta) * rY, y, Math.sin(theta) * rY).multiplyScalar(RADIUS);
-    sprite.position.copy(pos); glow.position.copy(pos);
     group.add(glow); group.add(sprite);
     sprites.push(sprite); glows.push(glow);
 
@@ -123,6 +119,24 @@
     document.fonts.ready.then(() => projects.forEach((_, i) => repaint(i)));
   }
 
+  // ---------- layout: spread the visible cards evenly on a sphere ----------
+  function matches(p) { return filter === "all" || (p.groups || []).indexOf(filter) !== -1; }
+  function layout(snap) {
+    const visible = [];
+    projects.forEach((p, i) => { cards[i].on = matches(p); if (cards[i].on) visible.push(i); });
+    const M = visible.length || 1;
+    RADIUS = M <= 3 ? 2.6 : 3.6;
+    visible.forEach((idx, k) => {
+      const y = 1 - (2 * k + 1) / M;                       // offset so no card sits exactly on a pole
+      const rY = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = (2 * Math.PI * k) / golden;
+      cards[idx].target.set(Math.cos(theta) * rY, y, Math.sin(theta) * rY).multiplyScalar(RADIUS);
+    });
+    if (snap) projects.forEach((_, i) => { sprites[i].position.copy(cards[i].target); glows[i].position.copy(cards[i].target); cards[i].vis = cards[i].on ? 1 : 0; });
+    hovered = -1;
+  }
+  window.setGalleryFilter = function (f) { filter = f || "all"; layout(false); };
+
   // ---------- interaction ----------
   let dragging = false, dragMoved = 0, last = { x: 0, y: 0 };
   let autoRotate = true, resumeTimer = null;
@@ -130,13 +144,15 @@
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   let hovered = -1;
+  layout(true);
 
   function pick(clientX, clientY) {
     const r = wrap.getBoundingClientRect();
     ndc.x = ((clientX - r.left) / r.width) * 2 - 1;
     ndc.y = -((clientY - r.top) / r.height) * 2 + 1;
     raycaster.setFromCamera(ndc, camera);
-    const hits = raycaster.intersectObjects(sprites);
+    const live = sprites.filter((s, i) => cards[i].on && cards[i].vis > 0.5);
+    const hits = raycaster.intersectObjects(live);
     return hits.length ? hits[0].object.userData.index : -1;
   }
 
@@ -198,16 +214,21 @@
     else if (!dragging) { group.rotation.y += velY; velY *= 0.94; }
     group.updateMatrixWorld(true);
     sprites.forEach((s, i) => {
+      const c = cards[i];
+      s.position.lerp(c.target, 0.12);
+      glows[i].position.copy(s.position);
+      c.vis += ((c.on ? 1 : 0) - c.vis) * 0.14;
+      const shown = c.vis > 0.02;
+      s.visible = shown; glows[i].visible = shown;
+      if (!shown) return;
       s.getWorldPosition(tmp);
-      const depth = (tmp.z + RADIUS) / (2 * RADIUS);          // 0 = back, 1 = front
-      const k = 0.55 + 0.45 * depth;
-      const target = i === hovered ? 1 : 0;
-      s.userData.hover += (target - s.userData.hover) * 0.15;
-      const scale = (0.78 + 0.32 * depth) * (1 + 0.1 * s.userData.hover);
+      const depth = Math.max(0, Math.min(1, (tmp.z + RADIUS) / (2 * RADIUS)));   // 0 = back, 1 = front
+      s.userData.hover += ((i === hovered ? 1 : 0) - s.userData.hover) * 0.15;
+      const scale = (0.78 + 0.32 * depth) * (1 + 0.1 * s.userData.hover) * c.vis;
       s.scale.set(BASE_W * scale, BASE_H * scale, 1);
-      s.material.opacity = k;
+      s.material.opacity = (0.55 + 0.45 * depth) * c.vis;
       glows[i].scale.set(BASE_W * scale * 2, BASE_W * scale * 2, 1);
-      glows[i].material.opacity = 0.35 + 0.65 * depth;
+      glows[i].material.opacity = (0.35 + 0.65 * depth) * c.vis;
     });
     renderer.render(scene, camera);
   }

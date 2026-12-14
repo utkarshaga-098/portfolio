@@ -5,6 +5,7 @@
    - live:  link opened by the "View full project" button. Leave "" to show
            "Link coming soon" instead.
    - code:  optional GitHub link. Leave "" to hide the button.
+   - groups: which gallery filter chips this project appears under (MERN, 3D, WordPress, Team).
    ========================================================================== */
 window.PROJECTS = [
   {
@@ -13,6 +14,7 @@ window.PROJECTS = [
     subtitle: "Virtual Learning Campus",
     date: "Sep 2026 – Nov 2026",
     category: "Web · 3D",
+    groups: ["MERN","3D"],
     color: "#8B7CFF",
     desc: "A game-like virtual campus where every subject has its own separate class. Students join a class, ask the teacher their doubts, and when the teacher isn't available they can talk things through with their peers.",
     highlights: [
@@ -30,6 +32,7 @@ window.PROJECTS = [
     subtitle: "Mobile App & Website",
     date: "Aug 2026",
     category: "App · Website",
+    groups: ["MERN","3D"],
     color: "#3FE9D0",
     desc: "A mobile app and a complete full-stack website built for Papertech. The website showcases their work and handles student registration.",
     highlights: [
@@ -47,6 +50,7 @@ window.PROJECTS = [
     subtitle: "Events & Attendance App",
     date: "Aug 2026",
     category: "App",
+    groups: ["MERN","3D"],
     color: "#FB7185",
     desc: "An app to manage all of Rangmanch's events and to track attendance in one place.",
     highlights: [
@@ -63,6 +67,7 @@ window.PROJECTS = [
     subtitle: "Retail & wholesale store",
     date: "2023 – 2025",
     category: "Website",
+    groups: ["WordPress"],
     color: "#FBBF24",
     desc: "A complete e-commerce website built entirely on WordPress for a company that sells to both retail and wholesale customers.",
     highlights: [
@@ -80,6 +85,7 @@ window.PROJECTS = [
     subtitle: "Blogging website",
     date: "2023 – 2025",
     category: "Blog",
+    groups: ["WordPress"],
     color: "#4FA8FF",
     desc: "A blog built entirely on WordPress, where I published articles on lifestyle, nature, how everyday things work and many other topics.",
     highlights: [
@@ -96,6 +102,7 @@ window.PROJECTS = [
     subtitle: "Electric ring-drive hover vehicle",
     date: "Ongoing",
     category: "Team project",
+    groups: ["Team"],
     color: "#4ADE80",
     desc: "An experimental electric ring-drive hover vehicle designed for controlled vertical lift and short-range personal aerial mobility. It's a team project that is still in progress, with many factors still being worked on.",
     highlights: [

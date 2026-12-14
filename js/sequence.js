@@ -1,13 +1,14 @@
 /* ==========================================================================
    Scroll-driven image sequence ("scroll video")
-   - Put your frames in /frames named frame_0001.jpg ... frame_0200.jpg
+   - Frames live in /frames: ezgif-frame-001.jpg ... ezgif-frame-121.jpg
    - Change FRAME_COUNT / EXT below if you use a different number or format.
    ========================================================================== */
 (function () {
   const FRAME_COUNT = 121;
+  const PREFIX = "ezgif-frame-";      // file name = PREFIX + number + "." + EXT
+  const PAD = 3;                     // ezgif-frame-001 -> 3 digits (use 4 for 0001)
   const EXT = "jpg";                 // "jpg" | "webp" | "png"
-  const PAD = 3;                     // frame_0001 -> 4 digits
-  const frameUrl = (i) => `frames/ezgif-frame-${String(i + 1).padStart(PAD, "0")}.${EXT}`;
+  const frameUrl = (i) => `frames/${PREFIX}${String(i + 1).padStart(PAD, "0")}.${EXT}`;
   const SMOOTHING = 0.085;           // lower = silkier but laggier (0.05 – 0.15)
   const CONCURRENCY = 8;
 
@@ -18,6 +19,7 @@
   const loader = document.getElementById("seqLoader");
   const loaderText = document.getElementById("seqLoaderText");
   const hint = document.getElementById("seqHint");
+  const status = document.getElementById("seqStatus");
   const captions = Array.from(document.querySelectorAll(".seq-caption"));
   if (!section || !canvas) return;
 
@@ -90,6 +92,7 @@
       el.style.pointerEvents = o > 0.6 ? "auto" : "none";
     });
     if (hint) hint.style.visibility = p < 0.04 ? "visible" : "hidden";
+    if (status) status.style.opacity = p < 0.07 ? "1" : "0";
   }
 
   // ---------- main loop ----------
@@ -130,9 +133,11 @@
   function setProgress() {
     const done = loadedCount + failedCount;
     const pct = Math.round((done / FRAME_COUNT) * 100);
-    if (loaderText) loaderText.textContent = `Loading frames ${pct}%`;
+    if (loaderText && !(done >= FRAME_COUNT && loadedCount === 0)) loaderText.textContent = `Loading frames ${pct}%`;
     if (done >= FRAME_COUNT && loader) {
-      loader.classList.add("done");
+      if (loadedCount === 0) {
+        if (loaderText) loaderText.textContent = "Frames not found: check names in /frames";
+      } else loader.classList.add("done");
       if (loadedCount === 0 && fallback) fallback.classList.add("show");
       if (failedCount > 0 && loadedCount > 0) console.warn(`[sequence] ${failedCount} frame(s) failed to load. Check names like ${frameUrl(0)}`);
       if (loadedCount === 0) console.warn(`[sequence] No frames found. Put images at ${frameUrl(0)} ... ${frameUrl(FRAME_COUNT - 1)}`);

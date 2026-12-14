@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Utkarsh Agarwal — Full-Stack Developer Portfolio</title>
-<meta name="description" content="Portfolio of Utkarsh Agarwal, a B.Tech CSE student building full-stack MERN products and 3D web experiences with Three.js." />
+<meta name="description" content="Portfolio of Utkarsh Agarwal, a B.Tech CSE student at Graphic Era University building full-stack MERN products and 3D web experiences with Three.js." />
 <meta name="theme-color" content="#05040A" />
 <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -12,33 +12,57 @@
 
   <div class="af-progress-track"><div class="af-progress-bar" id="af-progress"></div></div>
 
-  <a class="af-logo" href="#sequence" aria-label="Back to top">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-    UA
-  </a>
+  <!-- ===== NAV ===== -->
+  <header class="af-nav" id="afNav">
+    <a class="brand" href="#sequence" aria-label="Back to top">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      UTKARSH // UA
+    </a>
+    <button class="af-burger" id="afBurger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="afLinks"><span></span><span></span><span></span></button>
+    <nav aria-label="Main">
+      <ul id="afLinks">
+        <li><a href="#sequence" data-nav="sequence">Home</a></li>
+        <li><a href="#about" data-nav="about">About</a></li>
+        <li><a href="#skills" data-nav="skills">Skills</a></li>
+        <li><a href="#sec-projects" data-nav="sec-projects">Projects</a></li>
+        <li><a href="#cases" data-nav="cases">Case studies</a></li>
+        <li><a href="#journey" data-nav="journey">Journey</a></li>
+        <li><a href="#record" data-nav="record">Record</a></li>
+        <li><a href="#sec-contact" data-nav="sec-contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <div class="af-dots" id="af-dots"></div>
-
-  <!-- 0. SCROLL-DRIVEN FRAME SEQUENCE (hero) -->
-  <section id="sequence" data-title="Intro">
+  <!-- ===== 0. HERO: SCROLL-DRIVEN FRAME SEQUENCE ===== -->
+  <section id="sequence" data-title="Home">
     <div class="seq-stage" id="seqStage">
       <div class="seq-fallback" id="seqFallback"></div>
       <canvas id="seqCanvas" aria-hidden="true"></canvas>
       <div class="seq-vignette"></div>
 
+      <!-- status strip -->
+      <div class="seq-status" id="seqStatus">
+        <span>Dehradun, India</span>
+        <span>B.Tech CSE · Graphic Era University</span>
+        <span class="hide-sm">Focus: MERN &amp; 3D web</span>
+        <span class="online"><i></i>Interface: online</span>
+      </div>
+
       <div class="seq-caption" data-in="0" data-out="0.22" data-start-visible="true">
         <span class="af-badge">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
-          Full-stack developer · B.Tech CSE
+          B.Tech CSE · Graphic Era University
         </span>
         <h1 class="af-title">Utkarsh Agarwal</h1>
+        <p class="seq-role">Full-Stack Developer · 3D Web</p>
         <p class="af-subtitle">I build full-stack products and 3D web experiences with the MERN stack and Three.js.</p>
         <div class="seq-cta-row">
-          <button class="af-cta" type="button" data-goto="sec-projects">
-            See my work
+          <button class="af-cta" type="button" data-goto="sec-projects">Explore projects
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
-          <button class="af-cta ghost" type="button" data-goto="sec-contact">Get in touch</button>
+          <button class="af-cta ghost" type="button" data-goto="journey">Journey</button>
+          <a class="af-cta ghost" href="https://github.com/utkarshaga-098" target="_blank" rel="noopener">GitHub</a>
+          <button class="af-cta ghost" type="button" data-goto="sec-contact">Contact</button>
         </div>
       </div>
 
@@ -62,69 +86,76 @@
     </div>
   </section>
 
-  <!-- 1. ABOUT -->
-  <section class="af-snap" id="sec-1" data-title="About">
-    <div class="af-index reveal">01 / 05</div>
-    <p class="af-eyebrow reveal d1">About</p>
-    <h3 class="reveal d2 af-section-heading" style="margin-bottom:0.75rem; max-width:640px;">Student, builder, team lead</h3>
-    <p class="reveal d2 af-lead">I'm a B.Tech Computer Science student at Graphic Era University who learns by building and shipping. I work across the MERN stack and Three.js, and I led the technical team behind Grafest 2026, a fest with participants from 100+ universities.</p>
-    <div class="af-profile-grid reveal d3">
-      <div class="af-profile-card">
-        <div class="af-avatar">UA</div>
-        <h4>Utkarsh Agarwal</h4>
-        <div class="role">Full-Stack Developer</div>
-        <p>I build full-stack products with the MERN stack and Three.js, from a virtual learning campus to event apps and complete websites.</p>
-        <div class="af-tag-row">
-          <span class="af-tag">MERN</span><span class="af-tag">Three.js</span><span class="af-tag">WordPress</span><span class="af-tag">C++</span>
+  <!-- ===== 1. ABOUT ===== -->
+  <section class="af-sec" id="about" data-title="About">
+    <div class="af-wrap">
+      <div class="af-index reveal">Chapter 01</div>
+      <p class="af-eyebrow reveal d1">About</p>
+      <h3 class="reveal d2 af-section-heading big">Student by degree. Builder by habit.</h3>
+      <div class="about-grid">
+        <div class="about-copy reveal d2">
+          <p>I'm a B.Tech Computer Science student at Graphic Era University in Dehradun (2025 – 2029, CGPA 8.4). Since 2023 I've been building websites: first on WordPress, with an e-commerce store and a blog, and now full-stack with the MERN stack and Three.js.</p>
+          <p>Outside my own projects, I led the technical team for Grafest 2026, designing, building and running the official website for a fest with participants from 100+ universities. I also keep learning on the side, through certifications in C++, System Design, Ethical Hacking and n8n, workshops on UI/UX and AI tools, and a few hackathons.</p>
         </div>
+        <table class="identity reveal d3" aria-label="At a glance">
+          <tbody>
+            <tr><th>Name</th><td>Utkarsh Agarwal</td></tr>
+            <tr><th>Location</th><td>Dehradun, India</td></tr>
+            <tr><th>Education</th><td>B.Tech CSE, Graphic Era University · 2025 – 2029</td></tr>
+            <tr><th>CGPA</th><td>8.4</td></tr>
+            <tr><th>Focus</th><td>MERN stack · Three.js</td></tr>
+            <tr><th>Languages</th><td>C, C++, JavaScript</td></tr>
+            <tr><th>Leadership</th><td>Technical Team Head, Grafest 2026</td></tr>
+            <tr><th>Email</th><td><a href="mailto:utkarshagarwal108@gmail.com">utkarshagarwal108@gmail.com</a></td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="af-profile-card">
-        <div class="af-avatar alt">GE</div>
-        <h4>Graphic Era University</h4>
-        <div class="role">Bachelor of Technology, C.S.E</div>
-        <ul class="af-facts">
-          <li><b>Years:</b> 2025 – 2029</li>
-          <li><b>CGPA:</b> 8.4</li>
-          <li><b>Location:</b> Dehradun, India</li>
-        </ul>
-        <a class="af-cta ghost small" href="assets/Utkarsh_Agarwal_CV.pdf" target="_blank" rel="noopener">View resume</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2. SKILLS -->
-  <section class="af-snap" id="sec-2" data-title="Skills">
-    <div class="af-index reveal">02 / 05</div>
-    <p class="af-eyebrow reveal d1">Skills &amp; toolkit</p>
-    <h3 class="reveal d2 af-section-heading" style="margin-bottom:2rem; max-width:600px;">What I build with</h3>
-    <div class="af-skills-wrap reveal d3">
-      <div class="af-skill-col">
-        <h5>Languages</h5>
-        <div class="af-tag-row"><span class="af-tag">C</span><span class="af-tag">C++</span><span class="af-tag">JavaScript</span><span class="af-tag">HTML</span><span class="af-tag">CSS</span></div>
-      </div>
-      <div class="af-skill-col">
-        <h5>Frontend &amp; 3D</h5>
-        <div class="af-tag-row"><span class="af-tag">React</span><span class="af-tag">Three.js</span></div>
-      </div>
-      <div class="af-skill-col">
-        <h5>Backend &amp; Databases</h5>
-        <div class="af-tag-row"><span class="af-tag">Node.js</span><span class="af-tag">Express.js</span><span class="af-tag">MongoDB</span></div>
-      </div>
-      <div class="af-skill-col">
-        <h5>Tools</h5>
-        <div class="af-tag-row"><span class="af-tag">Git</span><span class="af-tag">Linux</span><span class="af-tag">WordPress</span><span class="af-tag">n8n</span><span class="af-tag">AI tools (Claude)</span></div>
+      <div class="cap-grid reveal d3">
+        <div class="af-card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+          <h4>Full-stack web apps</h4><p>MERN-stack products from database to interface: Eduverse, Papertech and Rangmanch.</p></div>
+        <div class="af-card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+          <h4>Immersive 3D web</h4><p>Three.js experiences, like the game-like virtual campus in Eduverse.</p></div>
+        <div class="af-card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+          <h4>Complete websites</h4><p>Two full WordPress builds: an e-commerce store with payments and orders, and a content blog.</p></div>
+        <div class="af-card"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>
+          <h4>Event tech &amp; leadership</h4><p>Led the Grafest 2026 website: registration, listings and live content for thousands of students.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. PROJECTS GALLERY -->
-  <section class="af-snap af-gallery-section" id="sec-projects" data-title="Projects">
+  <!-- ===== 2. SKILLS MAP ===== -->
+  <section class="af-sec" id="skills" data-title="Skills">
+    <div class="af-wrap">
+      <div class="af-index reveal">Chapter 02</div>
+      <p class="af-eyebrow reveal d1">Engineering</p>
+      <h3 class="reveal d2 af-section-heading big">What I build with</h3>
+      <p class="reveal d2 af-lead">Each ring shows how I've used a skill: inside my own projects, through a certification or workshop, or as a fundamental I rely on every day. On a larger screen, hover a skill to see where it shows up.</p>
+      <div class="af-filter-row reveal d3" role="group" aria-label="Filter skills">
+        <button type="button" class="af-chip" data-skill-filter="all" aria-pressed="true">All skills</button>
+        <button type="button" class="af-chip" data-skill-filter="project" aria-pressed="false">Used in projects</button>
+        <button type="button" class="af-chip" data-skill-filter="trained" aria-pressed="false">Certified / trained</button>
+        <button type="button" class="af-chip" data-skill-filter="basics" aria-pressed="false">Fundamentals &amp; tools</button>
+      </div>
+      <div class="orbit-grid reveal d3">
+        <div class="orbit-map">
+          <svg id="orbitSvg" viewBox="-300 -300 600 600" role="group" aria-label="Interactive skills map"></svg>
+        </div>
+        <aside class="orbit-info" id="orbitInfo" aria-live="polite"></aside>
+      </div>
+      <div class="orbit-legend" id="orbitLegend"></div>
+      <div class="skill-list" id="skillList"></div>
+    </div>
+  </section>
+
+  <!-- ===== 3. PROJECTS GALLERY (3D) ===== -->
+  <section class="af-gallery-section" id="sec-projects" data-title="Projects">
     <div class="af-gallery-head">
-      <div class="af-index reveal">03 / 05</div>
+      <div class="af-index reveal">Chapter 03</div>
       <p class="af-eyebrow reveal d1">Projects</p>
-      <h3 class="reveal d2 af-section-heading" style="margin-bottom:0.5rem;">Things I've built</h3>
-      <p class="reveal d2" style="color:var(--af-muted);">Drag to rotate the gallery. Tap any card to see the project.</p>
+      <h3 class="reveal d2 af-section-heading big" style="margin-bottom:0.5rem;">Things I've built</h3>
+      <p class="reveal d2" style="color:var(--af-muted);">Drag to rotate the gallery. Tap any card to see the project, then open the full project from the popup.</p>
     </div>
+    <div class="af-filter-row reveal d3" id="galleryFilters" role="group" aria-label="Filter projects"></div>
     <div class="af-gallery-canvas-wrap reveal d3" id="galleryCanvasWrap">
       <canvas id="gallery-canvas" aria-label="3D project gallery"></canvas>
       <span class="af-gallery-hint">Drag to rotate</span>
@@ -133,45 +164,108 @@
     <ul class="af-project-fallback" id="projectFallback" aria-label="Project list"></ul>
   </section>
 
-  <!-- 4. LEADERSHIP + CERTS -->
-  <section class="af-snap" id="sec-4" data-title="Leadership & learning">
-    <div class="af-index reveal">04 / 05</div>
-    <p class="af-eyebrow reveal d1">Leadership &amp; learning</p>
-    <h3 class="reveal d2 af-section-heading" style="margin-bottom:2rem; max-width:640px;">Leading teams, learning on the side</h3>
-    <div class="af-skills-wrap reveal d3">
-      <div class="af-skill-col wide">
-        <h5>Technical Team Head — Grafest 2026</h5>
-        <div class="af-meta">Organizing Committee · Graphic Era Deemed to be University · 2025 – 2026</div>
-        <ul class="af-bullets">
-          <li>Designed, developed, and managed the official website for India's largest inter-university cultural and technical fest, with participants from 100+ universities.</li>
-          <li>Handled end-to-end web operations: UI/UX design, event listings, online registration, and real-time content management for a platform that served thousands of students.</li>
-        </ul>
-      </div>
-      <div class="af-skill-col">
-        <h5>Certifications</h5>
-        <ul class="af-bullets">
-          <li>C++ — Tutedude</li>
-          <li>System Design — Tutedude</li>
-          <li>Ethical Hacking — Tutedude</li>
-          <li>n8n — Tutedude</li>
-        </ul>
-      </div>
-      <div class="af-skill-col">
-        <h5>Workshops &amp; hackathons</h5>
-        <ul class="af-bullets">
-          <li>UI/UX Workshop</li>
-          <li>Be10X AI Tools &amp; Claude Workshop</li>
-          <li>Adobe Hackathon (9 Aug 2026)</li>
-          <li>Hero Campus Challenge S10</li>
-          <li>Hackwise 2.0 (Sphere Hive, KVG College, Sullia)</li>
-        </ul>
+  <!-- ===== 4. CASE STUDIES ===== -->
+  <section class="af-sec" id="cases" data-title="Case studies">
+    <div class="af-wrap">
+      <div class="af-index reveal">Chapter 04</div>
+      <p class="af-eyebrow reveal d1">Case studies</p>
+      <h3 class="reveal d2 af-section-heading big">Three builds, up close</h3>
+      <div class="case-grid reveal d3">
+        <article class="case">
+          <div class="case-tag">Web · 3D · Sep – Nov 2026</div>
+          <h4>Eduverse</h4>
+          <dl>
+            <dt>The problem</dt><dd>When a teacher isn't available, a student's doubt just waits.</dd>
+            <dt>What I built</dt><dd>A game-like virtual campus with a separate class for each subject, peer discussion spaces for any topic or project, and a library holding the notes for every subject.</dd>
+            <dt>Stack</dt><dd>MongoDB, Express, React, Node.js, Three.js</dd>
+          </dl>
+          <button type="button" class="case-link" data-open-project="eduverse">Open project →</button>
+        </article>
+        <article class="case">
+          <div class="case-tag">Leadership · 2025 – 2026</div>
+          <h4>Grafest 2026 website</h4>
+          <dl>
+            <dt>The problem</dt><dd>A fest with participants from 100+ universities needed one place for events, registration and updates.</dd>
+            <dt>What I built</dt><dd>The official website: UI/UX design, event listings, an online registration system and real-time content management.</dd>
+            <dt>Outcome</dt><dd>It served as the main digital touchpoint for thousands of students.</dd>
+          </dl>
+        </article>
+        <article class="case">
+          <div class="case-tag">App · Website · Aug 2026</div>
+          <h4>Papertech</h4>
+          <dl>
+            <dt>The problem</dt><dd>Papertech needed a way to showcase its work and take student registrations.</dd>
+            <dt>What I built</dt><dd>A complete full-stack website with online student registration, plus a companion mobile app.</dd>
+            <dt>Stack</dt><dd>HTML, CSS, JavaScript, MERN, Three.js</dd>
+          </dl>
+          <button type="button" class="case-link" data-open-project="papertech">Open project →</button>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 5. CONTACT -->
+  <!-- ===== 5. JOURNEY ===== -->
+  <section class="af-sec" id="journey" data-title="Journey">
+    <div class="af-wrap narrow">
+      <div class="af-index reveal">Chapter 05</div>
+      <p class="af-eyebrow reveal d1">Journey</p>
+      <h3 class="reveal d2 af-section-heading big" style="margin-bottom:2.5rem;">How I got here</h3>
+      <ul class="af-timeline-v reveal d3">
+        <li><div class="tl-date">2023 – 2025</div><div class="tl-title">Two WordPress builds</div><p class="tl-text">Built and ran an e-commerce website for a retail and wholesale company (M Magical Collection), and the blog Unveil Educational Insights.</p></li>
+        <li><div class="tl-date">2025</div><div class="tl-title">Started B.Tech in Computer Science</div><p class="tl-text">Joined Graphic Era University in Dehradun (2025 – 2029).</p></li>
+        <li><div class="tl-date">2025 – 2026</div><div class="tl-title">Technical Team Head, Grafest 2026</div><p class="tl-text">Designed, built and ran the official fest website for participants from 100+ universities.</p></li>
+        <li><div class="tl-date">Aug 2026</div><div class="tl-title">Papertech and Rangmanch</div><p class="tl-text">Built the Papertech app and website, and the Rangmanch events and attendance app.</p></li>
+        <li><div class="tl-date">9 Aug 2026</div><div class="tl-title">Adobe Hackathon</div><p class="tl-text">Took part in the Adobe Hackathon.</p></li>
+        <li><div class="tl-date">Sep – Nov 2026</div><div class="tl-title">Eduverse</div><p class="tl-text">Built the virtual learning campus on the MERN stack with Three.js.</p></li>
+        <li><div class="tl-date">Ongoing</div><div class="tl-title">AEROX-X hoverbike</div><p class="tl-text">Part of a team working on an experimental electric ring-drive hover vehicle.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== 6. RECORD ===== -->
+  <section class="af-sec" id="record" data-title="Record">
+    <div class="af-wrap">
+      <div class="af-index reveal">Chapter 06</div>
+      <p class="af-eyebrow reveal d1">Record</p>
+      <h3 class="reveal d2 af-section-heading big" style="margin-bottom:2rem;">Education, hackathons and certifications</h3>
+      <div class="af-stats-grid reveal d3">
+        <div class="af-stat"><div class="num">8.4</div><div class="label">CGPA, B.Tech CSE</div></div>
+        <div class="af-stat"><div class="num">100+</div><div class="label">universities at Grafest 2026</div></div>
+        <div class="af-stat"><div class="num">3</div><div class="label">hackathons</div></div>
+        <div class="af-stat"><div class="num">4</div><div class="label">Tutedude certifications</div></div>
+      </div>
+      <div class="record-grid reveal d3">
+        <div class="af-skill-col">
+          <h5>Education</h5>
+          <div class="rec-item"><b>Graphic Era University</b><span>Bachelor of Technology, Computer Science &amp; Engineering · 2025 – 2029 · CGPA 8.4 · Dehradun, India</span></div>
+        </div>
+        <div class="af-skill-col">
+          <h5>Hackathons</h5>
+          <div class="rec-item"><b>Adobe Hackathon</b><span>Participant · 9 August 2026</span></div>
+          <div class="rec-item"><b>Hero Campus Challenge S10</b><span>Participant · organised by Hero</span></div>
+          <div class="rec-item"><b>Hackwise 2.0</b><span>Participant · organised by Sphere Hive, KVG College of Engineering, Sullia</span></div>
+        </div>
+        <div class="af-skill-col">
+          <h5>Learning &amp; training</h5>
+          <div class="rec-item"><b>UI/UX Workshop</b><span>Workshop</span></div>
+          <div class="rec-item"><b>Be10X AI Tools &amp; Claude Workshop</b><span>Workshop</span></div>
+        </div>
+        <div class="af-skill-col">
+          <h5>Certifications</h5>
+          <div class="cert-grid">
+            <div class="cert"><b>C++</b><span>Tutedude</span></div>
+            <div class="cert"><b>System Design</b><span>Tutedude</span></div>
+            <div class="cert"><b>Ethical Hacking</b><span>Tutedude</span></div>
+            <div class="cert"><b>n8n</b><span>Tutedude</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. CONTACT ===== -->
   <section class="af-snap af-final" id="sec-contact" data-title="Contact">
-    <div class="af-index reveal">05 / 05</div>
+    <div class="af-index reveal">Chapter 07</div>
     <h2 class="af-title reveal">Let's build something.</h2>
     <p class="af-subtitle reveal d1">Have a project, an internship, or an idea? Send me a message and I'll get back to you.</p>
 
@@ -188,19 +282,17 @@
       <p class="af-form-status" id="af-form-status" role="status"></p>
     </form>
 
-    <div class="af-final-actions reveal d2">
-      <a class="af-cta ghost" href="mailto:utkarshagarwal108@gmail.com">Email me directly</a>
-      <a class="af-cta ghost" href="assets/Utkarsh_Agarwal_CV.pdf" target="_blank" rel="noopener">View resume</a>
-    </div>
-    <div class="af-social-row reveal d3">
-      <a href="https://www.linkedin.com/in/utkarsh-agarwal-7230a6306/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.6c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.44-2.16 2.96V21H9z"/></svg></a>
-      <a href="mailto:utkarshagarwal108@gmail.com" aria-label="Email"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg></a>
+    <div class="channels reveal d2">
+      <a class="channel" href="mailto:utkarshagarwal108@gmail.com"><span>Email</span><b>utkarshagarwal108@gmail.com</b></a>
+      <a class="channel" href="https://www.linkedin.com/in/utkarsh-agarwal-7230a6306/" target="_blank" rel="noopener"><span>LinkedIn</span><b>utkarsh-agarwal</b></a>
+      <a class="channel" href="https://github.com/utkarshaga-098" target="_blank" rel="noopener"><span>GitHub</span><b>utkarshaga-098</b></a>
+      <a class="channel" href="assets/Utkarsh_Agarwal_CV.pdf" target="_blank" rel="noopener"><span>Resume</span><b>View PDF</b></a>
     </div>
   </section>
 
   <footer>
     <span>© 2026 Utkarsh Agarwal</span>
-    <span>Built with Three.js and a lot of scrolling</span>
+    <span>B.Tech CSE · Graphic Era University</span>
   </footer>
 
   <!-- PROJECT MODAL -->
@@ -227,6 +319,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="js/projects.js"></script>
   <script src="js/sequence.js"></script>
+  <script src="js/skills.js"></script>
   <script src="js/gallery.js"></script>
   <script src="js/main.js"></script>
 </body>

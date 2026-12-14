@@ -1,42 +1,39 @@
+const projects = window.PROJECTS || [];
+function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
 // ---------------- reveal-on-scroll ----------------
 const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add("visible"); });
-}, { threshold: 0.2 });
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visible"); revealObs.unobserve(e.target); } });
+}, { threshold: 0.06 });
 document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
-// ---------------- page scroll progress bar ----------------
+// ---------------- page scroll progress + nav background ----------------
 const progressBar = document.getElementById("af-progress");
-function updateProgress() {
+const nav = document.getElementById("afNav");
+function onScroll() {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   if (progressBar) progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+  if (nav) nav.classList.toggle("scrolled", window.scrollY > 40);
 }
-window.addEventListener("scroll", updateProgress, { passive: true });
-updateProgress();
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
 
-// ---------------- section dot navigation ----------------
-const sections = Array.from(document.querySelectorAll("section"));
-const dotsWrap = document.getElementById("af-dots");
-if (dotsWrap) {
-  sections.forEach((s, i) => {
-    const dot = document.createElement("button");
-    dot.type = "button";
-    dot.className = "af-dot" + (i === 0 ? " active" : "");
-    dot.title = s.dataset.title || "";
-    dot.setAttribute("aria-label", "Go to " + (s.dataset.title || "section"));
-    dot.addEventListener("click", () => s.scrollIntoView({ behavior: "smooth" }));
-    dotsWrap.appendChild(dot);
+// ---------------- nav: mobile menu + active link ----------------
+const burger = document.getElementById("afBurger");
+const links = Array.from(document.querySelectorAll("#afLinks a"));
+function closeMenu() { if (nav) nav.classList.remove("open"); if (burger) burger.setAttribute("aria-expanded", "false"); }
+if (burger) burger.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  burger.setAttribute("aria-expanded", String(open));
+});
+links.forEach((a) => a.addEventListener("click", closeMenu));
+const navSections = links.map((a) => document.getElementById(a.dataset.nav)).filter(Boolean);
+const navObs = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("active", a.dataset.nav === e.target.id));
   });
-  const dotEls = Array.from(dotsWrap.children);
-  const sectionObs = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        const idx = sections.indexOf(e.target);
-        dotEls.forEach((d, i) => d.classList.toggle("active", i === idx));
-      }
-    });
-  }, { threshold: 0.35 });
-  sections.forEach((s) => sectionObs.observe(s));
-}
+}, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+navSections.forEach((s) => navObs.observe(s));
 
 // ---------------- hero buttons ----------------
 document.querySelectorAll("[data-goto]").forEach((btn) => {
@@ -47,7 +44,6 @@ document.querySelectorAll("[data-goto]").forEach((btn) => {
 });
 
 // ---------------- PROJECT MODAL ----------------
-const projects = window.PROJECTS || [];
 const modalOverlay = document.getElementById("projectModal");
 const modalHero = document.getElementById("modalHero");
 const modalMeta = document.getElementById("modalMeta");
@@ -59,8 +55,6 @@ const modalVisit = document.getElementById("modalVisit");
 const modalCode = document.getElementById("modalCode");
 const modalClose = document.getElementById("modalClose");
 let lastFocus = null;
-
-function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
 
 function setHero(p) {
   modalHero.style.background = `linear-gradient(135deg, ${p.color}cc, #0D0B18)`;
@@ -78,18 +72,21 @@ window.openProjectModal = function (i) {
   if (!p || !modalOverlay) return;
   lastFocus = document.activeElement;
   setHero(p);
-  modalMeta.textContent = `${p.category} · ${p.date}`;
+  const status = /ongoing/i.test(p.date) ? "In progress" : "Built";
+  modalMeta.textContent = `${p.category} · ${p.date} · ${status}`;
   modalTitle.textContent = p.title + (p.subtitle ? " — " + p.subtitle : "");
   modalDesc.textContent = p.desc;
   modalHighlights.innerHTML = (p.highlights || []).map((h) => `<li>${esc(h)}</li>`).join("");
   modalTech.innerHTML = (p.tech || []).map((t) => `<span>${esc(t)}</span>`).join("");
 
+  const label = modalVisit.firstChild;
   if (p.live) {
     modalVisit.href = p.live; modalVisit.classList.remove("disabled");
-    modalVisit.removeAttribute("aria-disabled"); modalVisit.firstChild.textContent = "View full project ";
+    modalVisit.removeAttribute("aria-disabled");
+    label.textContent = /github\.com/i.test(p.live) ? "View on GitHub " : "View full project ";
   } else {
     modalVisit.removeAttribute("href"); modalVisit.classList.add("disabled");
-    modalVisit.setAttribute("aria-disabled", "true"); modalVisit.firstChild.textContent = "Link coming soon ";
+    modalVisit.setAttribute("aria-disabled", "true"); label.textContent = "Link coming soon ";
   }
   if (p.code) { modalCode.href = p.code; modalCode.style.display = ""; } else { modalCode.style.display = "none"; }
 
@@ -107,6 +104,32 @@ if (modalOverlay) {
   modalOverlay.addEventListener("click", (e) => { if (e.target === modalOverlay) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modalOverlay.classList.contains("open")) closeModal(); });
   modalVisit.addEventListener("click", (e) => { if (modalVisit.classList.contains("disabled")) e.preventDefault(); });
+}
+
+// case-study "Open project" buttons
+document.querySelectorAll("[data-open-project]").forEach((b) => b.addEventListener("click", () => {
+  const i = projects.findIndex((p) => p.slug === b.dataset.openProject);
+  if (i >= 0) window.openProjectModal(i);
+}));
+
+// ---------------- GALLERY FILTER CHIPS ----------------
+const filterRow = document.getElementById("galleryFilters");
+if (filterRow) {
+  const LABELS = { MERN: "Full-stack MERN", "3D": "Three.js", WordPress: "WordPress", Team: "Team project" };
+  const defs = [{ key: "all", label: "All", n: projects.length }].concat(
+    Object.keys(LABELS).map((k) => ({ key: k, label: LABELS[k], n: projects.filter((p) => (p.groups || []).indexOf(k) !== -1).length }))
+  ).filter((d) => d.n > 0);
+  filterRow.innerHTML = defs.map((d, i) =>
+    `<button type="button" class="af-chip" data-g="${d.key}" aria-pressed="${i === 0}">${esc(d.label)} <em>${d.n}</em></button>`).join("");
+  filterRow.querySelectorAll(".af-chip").forEach((c) => c.addEventListener("click", () => {
+    filterRow.querySelectorAll(".af-chip").forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
+    if (typeof window.setGalleryFilter === "function") window.setGalleryFilter(c.dataset.g);
+    // plain-list fallback (no WebGL): filter that too
+    document.querySelectorAll("#projectFallback li").forEach((li, i) => {
+      const g = (projects[i].groups || []);
+      li.style.display = (c.dataset.g === "all" || g.indexOf(c.dataset.g) !== -1) ? "" : "none";
+    });
+  }));
 }
 
 // Plain list fallback (shown only if the 3D gallery can't run, e.g. no WebGL)
