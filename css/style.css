@@ -451,7 +451,7 @@ section.af-sec { min-height: auto; padding: 7rem 6vw; justify-content: flex-star
 /* skills 3D ring (replaces the orbit map) */
 .ring3d-stage { position: relative; width: 100vw; margin-left: calc(50% - 50vw); height: clamp(500px, 52vw, 880px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; perspective: 1700px; background: transparent; }
 .ring3d-stage.drag { cursor: grabbing; }
-.ring3d-ring { position: absolute; left: 50%; top: 49%; width: 0; height: 0; transform-style: preserve-3d; }
+.ring3d-ring { transform: rotateZ(-12deg) rotateX(-8deg); position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
 .sk-sl { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transition: opacity .35s ease; }
 .sk-sl .f, .sk-sl .b { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; border-radius: inherit; }
 .sk-sl .b { transform: rotateY(180deg); }
@@ -466,3 +466,9 @@ section.af-sec { min-height: auto; padding: 7rem 6vw; justify-content: flex-star
 .ring3d-ctl button:hover { background: rgba(139,124,255,.28); }
 .ring3d .orbit-info { max-width: 560px; margin: 0 auto; min-height: 0; }
 .skill-list { display: none !important; }
+.sk-sl { position: absolute; left: 0; top: 0; transform-style: preserve-3d; transition: opacity .35s ease; }
+.sk-sl .f, .sk-sl .b { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sk-sl .b { transform: rotateY(180deg); filter: brightness(.72); }
+.sk-sl.dim { opacity: .16; }
+.sk-sl.sel .sk-face { filter: brightness(1.1) saturate(1.1); }
+.sk-sl .sk-face { position: absolute; }
