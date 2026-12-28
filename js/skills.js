@@ -7,10 +7,10 @@
    `tech` lists in js/projects.js, so they never go out of date.
    ========================================================================== */
 (function () {
-  const svg = document.getElementById("orbitSvg");
-  const listEl = document.getElementById("skillList");
+    const listEl = document.getElementById("skillList");
   const info = document.getElementById("orbitInfo");
-  if (!svg && !listEl) return;
+  const stage = document.getElementById("skillStage");
+  if (!stage && !listEl) return;
 
   const RINGS = {
     project: { label: "Used in projects",       r: 120, speed: 0.045 },
@@ -93,78 +93,125 @@
     }).join("");
   }
 
-  // ---------- orbit map ----------
-  if (svg) {
-    const NS = "http://www.w3.org/2000/svg";
-    const mk = (tag, attrs, parent) => {
-      const el = document.createElementNS(NS, tag);
-      Object.keys(attrs || {}).forEach((k) => el.setAttribute(k, attrs[k]));
-      if (parent) parent.appendChild(el);
-      return el;
+  // ---------- 3D ring (curved cards on a cylinder, drag to spin) ----------
+  if (stage) {
+    const ringEl = document.getElementById("skillRing");
+    const SLICES = 10;                       // vertical strips per card; more strips = smoother bend
+    const PALETTE = {                       // background / text colour per domain
+      lang:  { bg: "#FF6A3D", fg: "#1a0d08" },
+      front: { bg: "#F3EBDD", fg: "#1b1712" },
+      back:  { bg: "#151515", fg: "#F4EEE4" },
+      cms:   { bg: "#6E1F34", fg: "#F2D9A8" },
+      sys:   { bg: "#0f1c33", fg: "#BFD6FF" },
+      auto:  { bg: "#FFC7AE", fg: "#2b130a" },
+      tools: { bg: "#D9D5CF", fg: "#1b1b1b" }
     };
-    const ringEls = {};
-    Object.keys(RINGS).forEach((rk) => {
-      ringEls[rk] = mk("circle", { cx: 0, cy: 0, r: RINGS[rk].r, class: "orbit-ring", "data-ring": rk }, svg);
-    });
-    const core = mk("g", { class: "orbit-core" }, svg);
-    mk("circle", { r: 40 }, core);
-    const t = mk("text", { "text-anchor": "middle", dy: "0.35em" }, core); t.textContent = "UA";
+    let cw = 220, ch = 280, sw = 31, R = 700, step = 0;
+    let sliceEls = [], visibleIdx = SKILLS.map((_, i) => i);
+    let ringFilter = "all", angle = 0, vel = 0, drag = false, moved = 0, lastX = 0, downX = 0, current = -1;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const counts = {};
-    SKILLS.forEach((sk) => { counts[sk.ring] = (counts[sk.ring] || 0) + 1; sk._i = counts[sk.ring] - 1; });
-    const nodes = SKILLS.map((sk) => {
-      const g = mk("g", { class: "orbit-node", tabindex: 0, role: "button", "aria-label": sk.name + ", " + RINGS[sk.ring].label }, svg);
-      mk("circle", { r: 14, class: "hit" }, g);
-      mk("circle", { r: 6.5, fill: DOMAINS[sk.d].color, class: "dot" }, g);
-      const tx = mk("text", { x: 13, dy: "0.35em" }, g); tx.textContent = sk.name;
-      g.addEventListener("mouseenter", () => { hoverNode = sk; showInfo(sk); setActiveNode(sk); });
-      g.addEventListener("mouseleave", () => { hoverNode = null; });
-      g.addEventListener("focus", () => { showInfo(sk); setActiveNode(sk); });
-      g.addEventListener("click", () => { showInfo(sk); setActiveNode(sk); });
-      return { sk, g, phase: (sk._i / counts[sk.ring]) * Math.PI * 2 + (sk.ring === "trained" ? 0.5 : sk.ring === "basics" ? 1.1 : 0) };
-    });
-    let hoverNode = null;
-    function setActiveNode(sk) { nodes.forEach((n) => n.g.classList.toggle("active", n.sk === sk)); }
+    function faceHTML(sk, i, left) {
+      const p = PALETTE[sk.d];
+      const words = sk.name.split(/\s+/);
+      const longest = Math.max(...words.map((w) => w.length));
+      const fs = Math.min(cw * 0.22, (cw * 0.76) / (longest * 0.6));
+      return `<div class="sk-face" style="--bg:${p.bg};--fg:${p.fg};--cw:${cw}px;width:${cw}px;height:${ch}px;left:${left}px">
+        <span class="n">${String(i + 1).padStart(2, "0")} · ${esc(DOMAINS[sk.d].label)}</span>
+        <span class="t" style="font-size:${fs.toFixed(1)}px">${words.map(esc).join("<br>")}</span>
+        <span class="m">${esc(RINGS[sk.ring].label)}</span></div>`;
+    }
+    function build() {
+      const w = stage.clientWidth;
+      cw = Math.max(150, Math.min(300, Math.round(w * 0.145)));
+      ch = Math.round(cw * 1.3);
+      sw = cw / SLICES;
+      const M = SKILLS.length * (SLICES + 1);
+      step = 360 / M;
+      R = Math.round((sw * M) / (2 * Math.PI));
+      stage.style.perspective = Math.round(R * 2.4) + "px";
+      ringEl.innerHTML = ""; sliceEls = [];
+      SKILLS.forEach((sk, i) => {
+        for (let s = 0; s < SLICES; s++) {
+          const k = i * (SLICES + 1) + s;
+          const el = document.createElement("div");
+          el.className = "sk-sl"; el.dataset.i = i;
+          el.style.cssText = `width:${(sw + 2.5).toFixed(2)}px;height:${ch}px;margin:${-ch / 2}px 0 0 ${(-sw / 2).toFixed(2)}px;` +
+            `transform:rotateY(${(k * step).toFixed(3)}deg) translateZ(${R}px);` +
+            (s === 0 ? "border-radius:22px 0 0 22px;" : "") + (s === SLICES - 1 ? "border-radius:0 22px 22px 0;" : "");
+          el.innerHTML = `<div class="f">${faceHTML(sk, i, -s * sw)}</div><div class="b">${faceHTML(sk, i, -(SLICES - 1 - s) * sw)}</div>`;
+          ringEl.appendChild(el); sliceEls.push(el);
+        }
+      });
+      stage.style.setProperty("--cw", cw + "px");
+      applyState(); paint();
+    }
+    function cardAngle(i) { return -(i * (SLICES + 1) + (SLICES - 1) / 2) * step; }   // ring angle that brings card i to the front
+    function paint() { ringEl.style.transform = `translateZ(${-R}px) rotateX(-20deg) rotateY(${angle.toFixed(2)}deg)`; }
+    function applyState() {
+      sliceEls.forEach((el) => {
+        const sk = SKILLS[+el.dataset.i];
+        el.classList.toggle("dim", ringFilter !== "all" && sk.ring !== ringFilter);
+        el.classList.toggle("sel", +el.dataset.i === current);
+      });
+    }
+    function select(i, spin) {
+      current = i; showInfo(SKILLS[i]); applyState();
+      if (spin) { target = nearest(cardAngle(i)); }
+    }
+    function nearest(a) { return angle + ((((a - angle) % 360) + 540) % 360) - 180; }
+    let target = null;
 
-    // legend
+    // pointer: drag to spin, tap to select, hover (mouse) to preview
+    stage.addEventListener("pointerdown", (e) => { drag = true; moved = 0; downX = lastX = e.clientX; vel = 0; target = null; stage.classList.add("drag"); try { stage.setPointerCapture(e.pointerId); } catch (_) {} });
+    stage.addEventListener("pointermove", (e) => {
+      if (drag) { const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); angle += dx * 0.28; vel = dx * 0.28; paint(); }
+      else if (e.pointerType === "mouse") { const s = e.target.closest(".sk-sl"); if (s && +s.dataset.i !== current && isShown(+s.dataset.i)) select(+s.dataset.i, false); }
+    });
+    function endDrag(e) {
+      if (!drag) return; drag = false; stage.classList.remove("drag");
+      if (moved < 6 && e && e.target) { const s = document.elementFromPoint(e.clientX, e.clientY); const sl = s && s.closest && s.closest(".sk-sl"); if (sl && isShown(+sl.dataset.i)) select(+sl.dataset.i, true); }
+    }
+    stage.addEventListener("pointerup", endDrag); stage.addEventListener("pointercancel", () => endDrag(null));
+    function isShown(i) { return ringFilter === "all" || SKILLS[i].ring === ringFilter; }
+
+    // prev / next buttons (keyboard friendly)
+    function shift(dir) {
+      const shown = SKILLS.map((_, i) => i).filter(isShown);
+      let pos = shown.indexOf(current); if (pos < 0) pos = dir > 0 ? -1 : 0;
+      select(shown[(pos + dir + shown.length) % shown.length], true);
+    }
+    document.getElementById("skPrev").addEventListener("click", () => shift(-1));
+    document.getElementById("skNext").addEventListener("click", () => shift(1));
+
+    // legend + filters
     const legend = document.getElementById("orbitLegend");
     if (legend) legend.innerHTML = Object.keys(DOMAINS).map((k) => `<span style="--c:${DOMAINS[k].color}"><i></i>${DOMAINS[k].label}</span>`).join("");
-
-    // ring filter chips
     const chips = document.querySelectorAll("[data-skill-filter]");
-    let ringFilter = "all";
-    function applyFilter() {
-      nodes.forEach((n) => n.g.classList.toggle("dim", ringFilter !== "all" && n.sk.ring !== ringFilter));
-      Object.keys(ringEls).forEach((rk) => ringEls[rk].classList.toggle("dim", ringFilter !== "all" && rk !== ringFilter));
-      document.querySelectorAll("#skillList .sl-block").forEach((b) => { b.style.display = (ringFilter === "all" || b.dataset.ring === ringFilter) ? "" : "none"; });
-    }
     chips.forEach((c) => c.addEventListener("click", () => {
       ringFilter = c.dataset.skillFilter;
       chips.forEach((x) => x.setAttribute("aria-pressed", String(x === c)));
-      applyFilter();
+      const first = SKILLS.findIndex((_, i) => isShown(i));
+      if (!isShown(current)) select(first, true); else applyState();
+      document.querySelectorAll("#skillList .sl-block").forEach((b) => { b.style.display = (ringFilter === "all" || b.dataset.ring === ringFilter) ? "" : "none"; });
     }));
 
     // motion
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let visible = true, t0 = performance.now(), offset = 0, lastT = t0;
-    if (typeof IntersectionObserver !== "undefined") new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(svg);
-    function place(time) {
-      nodes.forEach((n) => {
-        const R = RINGS[n.sk.ring];
-        const a = n.phase + offset * R.speed;
-        n.g.setAttribute("transform", `translate(${(Math.cos(a) * R.r).toFixed(1)} ${(Math.sin(a) * R.r).toFixed(1)})`);
-      });
-    }
-    function frame(now) {
+    let visible = true;
+    if (typeof IntersectionObserver !== "undefined") new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+    (function frame() {
       requestAnimationFrame(frame);
-      const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
-      if (!visible) return;
-      if (!reduce && !hoverNode) offset += dt;      // pause while a node is hovered so it is easy to read
-      place(now);
-    }
-    place(0);
-    showInfo(SKILLS.find((s) => s.name === "Three.js") || SKILLS[0]);
-    setActiveNode(selected);
-    requestAnimationFrame(frame);
+      if (!visible || drag) return;
+      if (target !== null) { const d = target - angle; angle += d * 0.08; if (Math.abs(d) < 0.05) target = null; }
+      else if (Math.abs(vel) > 0.02) { angle += vel; vel *= 0.94; }
+      else if (!reduce) angle += 0.12;
+      paint();
+    })();
+    let rw = stage.clientWidth;
+    addEventListener("resize", () => { if (stage.clientWidth !== rw) { rw = stage.clientWidth; build(); } });
+
+    const start = Math.max(0, SKILLS.findIndex((s) => s.name === "Three.js"));
+    angle = cardAngle(start); current = start; showInfo(SKILLS[start]);
+    build();
   }
 })();

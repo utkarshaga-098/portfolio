@@ -135,16 +135,21 @@
       <div class="af-index reveal">Chapter 02</div>
       <p class="af-eyebrow reveal d1">Engineering</p>
       <h3 class="reveal d2 af-section-heading big">What I build with</h3>
-      <p class="reveal d2 af-lead">Each ring shows how I've used a skill: inside my own projects, through a certification or workshop, or as a fundamental I rely on every day. On a larger screen, hover a skill to see where it shows up.</p>
+      <p class="reveal d2 af-lead">Each card shows how I've used a skill: inside my own projects, through a certification or workshop, or as a fundamental I rely on every day. Drag the ring to spin it and tap a card to see where it shows up.</p>
       <div class="af-filter-row reveal d3" role="group" aria-label="Filter skills">
         <button type="button" class="af-chip" data-skill-filter="all" aria-pressed="true">All skills</button>
         <button type="button" class="af-chip" data-skill-filter="project" aria-pressed="false">Used in projects</button>
         <button type="button" class="af-chip" data-skill-filter="trained" aria-pressed="false">Certified / trained</button>
         <button type="button" class="af-chip" data-skill-filter="basics" aria-pressed="false">Fundamentals &amp; tools</button>
       </div>
-      <div class="orbit-grid reveal d3">
-        <div class="orbit-map">
-          <svg id="orbitSvg" viewBox="-300 -300 600 600" role="group" aria-label="Interactive skills map"></svg>
+      <div class="ring3d reveal d3">
+        <div class="ring3d-stage" id="skillStage" aria-label="3D ring of skill cards. Drag to spin.">
+          <div class="ring3d-ring" id="skillRing"></div>
+        </div>
+        <div class="ring3d-ctl">
+          <button type="button" id="skPrev" aria-label="Previous skill">&#8249;</button>
+          <span>Drag to spin</span>
+          <button type="button" id="skNext" aria-label="Next skill">&#8250;</button>
         </div>
         <aside class="orbit-info" id="orbitInfo" aria-live="polite"></aside>
       </div>
